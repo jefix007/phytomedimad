@@ -62,6 +62,7 @@ get_header();
                     <?php endif; ?>
 
                     <h3>Détails</h3>
+                    <?php $prix = get_field('prix'); if (!empty($prix)) : ?><p><strong>Prix :</strong> <?php echo esc_html(number_format((float) $prix, 2, ',', ' ') . ' €'); ?></p><?php endif; ?>
                     <?php $nom_botanique = get_field('nom_botanique'); if (!empty($nom_botanique)) : ?><p><strong>Nom botanique :</strong> <?php echo esc_html($nom_botanique); ?></p><?php endif; ?>
                     <?php $partie = get_field('partie_plante'); if (!empty($partie)) : ?><p><strong>Partie de la plante :</strong> <?php echo esc_html($partie); ?></p><?php endif; ?>
                     <?php $origine = get_field('origine'); if (!empty($origine)) : ?><p><strong>Origine :</strong> <?php echo esc_html($origine); ?></p><?php endif; ?>

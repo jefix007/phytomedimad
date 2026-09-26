@@ -45,6 +45,14 @@ if (function_exists('acf_add_local_field_group')) {
                 'new_lines' => 'br',
             ],
             [
+                'key' => 'field_prix',
+                'label' => __('Prix', 'phytomedimad'),
+                'name' => 'prix',
+                'type' => 'number',
+                'step' => '0.01',
+                'prepend' => '€',
+            ],
+            [
                 'key' => 'field_galerie_images',
                 'label' => __('Galerie d’images', 'phytomedimad'),
                 'name' => 'galerie_images',
