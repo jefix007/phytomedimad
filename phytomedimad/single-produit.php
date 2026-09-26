@@ -14,7 +14,7 @@ get_header();
             <div class="container content-wrap">
                 <article class="product-detail">
                     <?php
-                    $gallery = get_field('galerie_images');
+                    $gallery = phytomedimad_get_field_value('galerie_images', get_the_ID());
                     if (!empty($gallery)) : ?>
                         <div class="gallery">
                             <?php foreach ($gallery as $image) : ?>
@@ -31,7 +31,7 @@ get_header();
                     </div>
 
                     <?php
-                    $mode = get_field('mode_utilisation');
+                    $mode = phytomedimad_get_field_value('mode_utilisation', get_the_ID());
                     if (!empty($mode)) :
                         echo '<div style="margin-top: 28px;">';
                         echo '<h3>Mode d’utilisation</h3>';
@@ -41,7 +41,7 @@ get_header();
                     ?>
 
                     <?php
-                    $composition = get_field('composition');
+                    $composition = phytomedimad_get_field_value('composition', get_the_ID());
                     if (!empty($composition)) :
                         echo '<div style="margin-top: 28px;">';
                         echo '<h3>Composition</h3>';
@@ -62,16 +62,16 @@ get_header();
                     <?php endif; ?>
 
                     <h3>Détails</h3>
-                    <?php $prix = get_field('prix'); if (!empty($prix)) : ?><p><strong>Prix :</strong> <?php echo esc_html(number_format((float) $prix, 2, ',', ' ') . ' €'); ?></p><?php endif; ?>
-                    <?php $nom_botanique = get_field('nom_botanique'); if (!empty($nom_botanique)) : ?><p><strong>Nom botanique :</strong> <?php echo esc_html($nom_botanique); ?></p><?php endif; ?>
-                    <?php $partie = get_field('partie_plante'); if (!empty($partie)) : ?><p><strong>Partie de la plante :</strong> <?php echo esc_html($partie); ?></p><?php endif; ?>
-                    <?php $origine = get_field('origine'); if (!empty($origine)) : ?><p><strong>Origine :</strong> <?php echo esc_html($origine); ?></p><?php endif; ?>
-                    <?php $conditionnement = get_field('conditionnement'); if (!empty($conditionnement)) : ?><p><strong>Conditionnement :</strong> <?php echo esc_html($conditionnement); ?></p><?php endif; ?>
-                    <?php $precautions = get_field('precautions'); if (!empty($precautions)) : ?><p><strong>Précautions :</strong> <?php echo esc_html($precautions); ?></p><?php endif; ?>
-                    <?php $contre = get_field('contre_indications'); if (!empty($contre)) : ?><p><strong>Contre-indications :</strong> <?php echo esc_html($contre); ?></p><?php endif; ?>
+                    <?php $prix = phytomedimad_get_field_value('prix', get_the_ID()); if (!empty($prix)) : ?><p><strong>Prix :</strong> <?php echo esc_html(number_format((float) $prix, 2, ',', ' ') . ' €'); ?></p><?php endif; ?>
+                    <?php $nom_botanique = phytomedimad_get_field_value('nom_botanique', get_the_ID()); if (!empty($nom_botanique)) : ?><p><strong>Nom botanique :</strong> <?php echo esc_html($nom_botanique); ?></p><?php endif; ?>
+                    <?php $partie = phytomedimad_get_field_value('partie_plante', get_the_ID()); if (!empty($partie)) : ?><p><strong>Partie de la plante :</strong> <?php echo esc_html($partie); ?></p><?php endif; ?>
+                    <?php $origine = phytomedimad_get_field_value('origine', get_the_ID()); if (!empty($origine)) : ?><p><strong>Origine :</strong> <?php echo esc_html($origine); ?></p><?php endif; ?>
+                    <?php $conditionnement = phytomedimad_get_field_value('conditionnement', get_the_ID()); if (!empty($conditionnement)) : ?><p><strong>Conditionnement :</strong> <?php echo esc_html($conditionnement); ?></p><?php endif; ?>
+                    <?php $precautions = phytomedimad_get_field_value('precautions', get_the_ID()); if (!empty($precautions)) : ?><p><strong>Précautions :</strong> <?php echo esc_html($precautions); ?></p><?php endif; ?>
+                    <?php $contre = phytomedimad_get_field_value('contre_indications', get_the_ID()); if (!empty($contre)) : ?><p><strong>Contre-indications :</strong> <?php echo esc_html($contre); ?></p><?php endif; ?>
 
                     <?php
-                    $infos = get_field('infos_complementaires');
+                    $infos = phytomedimad_get_field_value('infos_complementaires', get_the_ID());
                     if (!empty($infos)) :
                         echo '<h3>Informations complémentaires</h3>';
                         echo '<p>' . esc_html($infos) . '</p>';
@@ -82,7 +82,7 @@ get_header();
         </section>
 
         <?php
-        $related_products = get_field('produits_associes');
+        $related_products = phytomedimad_get_field_value('produits_associes', get_the_ID());
         if (!empty($related_products)) :
             get_template_part('template-parts/product-related', null, ['related_products' => $related_products]);
         endif;

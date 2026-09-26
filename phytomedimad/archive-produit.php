@@ -41,11 +41,11 @@ $pagination_base = add_query_arg([
                 </div>
                 <div class="products-view-switch" role="group" aria-label="Choix de l’affichage">
                     <label>
-                        <input type="radio" name="view" value="card" <?php checked($view, 'card'); ?>>
+                        <input type="radio" name="view" value="card" <?php checked($view, 'card'); ?> onchange="this.form.submit()">
                         <span>Cartes</span>
                     </label>
                     <label>
-                        <input type="radio" name="view" value="list" <?php checked($view, 'list'); ?>>
+                        <input type="radio" name="view" value="list" <?php checked($view, 'list'); ?> onchange="this.form.submit()">
                         <span>Liste</span>
                     </label>
                 </div>

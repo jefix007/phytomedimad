@@ -11,7 +11,7 @@ if (empty($excerpt)) {
 }
 $excerpt = wp_trim_words($excerpt, 18);
 
-$price = get_field('prix', $product->ID);
+$price = phytomedimad_get_field_value('prix', $product->ID, get_post_meta($product->ID, 'prix', true));
 if ($price === false || $price === null || $price === '') {
     $price = get_post_meta($product->ID, 'prix', true);
 }

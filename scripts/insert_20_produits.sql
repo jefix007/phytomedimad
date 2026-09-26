@@ -1,8 +1,12 @@
 -- Script SQL pour insérer 20 produits WordPress dans le CPT "produit"
 -- Exemple d’exécution :
--- docker compose exec -T db mysql -u root -prootpassword wordpress < scripts/insert_20_produits.sql
+-- docker compose exec -T db mysql --default-character-set=utf8mb4 -u root -prootpassword wordpress < scripts/insert_20_produits.sql
 
 USE wordpress;
+SET NAMES utf8mb4;
+SET character_set_client = utf8mb4;
+SET character_set_results = utf8mb4;
+SET collation_connection = 'utf8mb4_unicode_ci';
 
 SET @term_visage = NULL;
 SET @term_corps = NULL;

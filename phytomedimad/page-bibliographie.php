@@ -26,7 +26,7 @@ get_header();
 
             if ($products->have_posts()) :
                 while ($products->have_posts()) : $products->the_post();
-                    $references = get_field('references_scientifiques');
+                    $references = phytomedimad_get_field_value('references_scientifiques', get_the_ID());
                     if (empty($references)) {
                         continue;
                     }
