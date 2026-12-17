@@ -22,7 +22,7 @@ get_header();
                             <?php endforeach; ?>
                         </div>
                     <?php else : ?>
-                        <?php the_post_thumbnail('large'); ?>
+                        <?php the_post_thumbnail('large', ['alt' => get_the_title()]); ?>
                     <?php endif; ?>
 
                     <div style="margin-top: 24px;">

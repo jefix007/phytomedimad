@@ -31,7 +31,9 @@ $formatted_price = is_numeric($price) ? number_format((float) $price, 2, ',', ' 
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
-            <div class="product-price"><?php echo esc_html($formatted_price); ?></div>
+            <?php if ($price !== false && $price !== null && $price !== '') : ?>
+                <div class="product-price"><?php echo esc_html($formatted_price); ?></div>
+            <?php endif; ?>
         </div>
 
         <h3><a href="<?php echo esc_url(get_permalink($product)); ?>"><?php echo esc_html(get_the_title($product)); ?></a></h3>

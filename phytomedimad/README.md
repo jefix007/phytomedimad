@@ -22,7 +22,15 @@ Thème WordPress dédié à une boutique/présence de phytothérapie avec :
 3. Installer ACF Pro ou ACF gratuit si nécessaire
 4. Créer les pages de contenu : Accueil, Phytothérapie, Bibliographie, À propos, Contact
 5. Assigner les templates associés si nécessaire
-6. Créer quelques produits et catégories pour tester le site
+6. Importer le catalogue depuis les images (voir la section ci-dessous)
+
+## Importer le catalogue depuis les images
+
+Depuis la racine du dépôt, lancer `bash scripts/sync_catalogue.sh`. Le script copie
+les pages sources référencées dans le manifeste, puis crée ou met à jour les fiches,
+catégories et images mises en avant via WP-CLI. Les fiches de démonstration absentes
+du catalogue sont archivées en brouillon ; aucun prix n’est importé, car les pages
+sources ne fournissent pas de tarifs.
 
 ## Remarques
 
